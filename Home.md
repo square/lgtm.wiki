@@ -13,6 +13,6 @@ want to.
 For installation instructions, setup, and examples please see the
 [README](/square/lgtm/blob/master/README.md).
 
-* [API Reference](API-Reference)
+* [API Reference](wiki/API-Reference)
 * [lgtm-js Google Group](https://groups.google.com/forum/#!forum/lgtm-js)
 * [lgtm.js on Stack Overflow](http://stackoverflow.com/questions/tagged/lgtm.js)
