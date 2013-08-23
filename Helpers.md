@@ -67,24 +67,13 @@ The basic validation function all validation helpers use is `using()`. You use `
 ```js
 var validator =
   LGTM.validator()
-    .validates('firstName')
-      .required("You must enter a first name.")
-    .validates('lastName')
-      .when(function(){ return lastNameRequired; })
-        .required("You must enter a last name.")
-    .validates('age')
-      .optional()
-        .using(function(age){ return age > 18; }, "You must be over 18.")
-    .build();
+    .validates('firstName')                               // set current attribute = firstName
+      .required("You must enter a first name.")           // add validation for firstName
+    .validates('lastName')                                // set current attribute = lastName
+      .when(=> lastNameRequired)                          // conditionally run subsequent validations
+        .required("You must enter a last name.")          // add (conditional) validation for lastName
+    .validates('age')                                     // set current attribute = age
+      .optional()                                         // conditionally run subsequent validations
+        .using((age) => age > 18, "You must be over 18.") // add (conditional) validation for age
+    .build();                                             // returns an object with validate() method
 ```
-
-* `LGTM.validator()` returns a builder object that has all the registered helpers as chainable methods on it.
-* `validates('firstName')` establishes `firstName` as the current attribute.
-* `required()` adds a validation for `firstName` by calling `using()` internally with a function that checks that the value is present.
-* `validates('lastName')` establishes `lastName` as the current attribute.
-* `when()` sets the current condition to the function it provided.
-* `required()` adds a validation for `lastName` that will only be triggered if the condition set by `when()` returns true.
-* `validates('age')` establishes `age` as the current attribute.
-* `optional()` sets the current condition to a function that returns true if the value is present. `optional()` is much like `required`, but calls `when()` internally instead of `using()`.
-* `using()` adds a validation for `age` with a custom function that checks that the value is greater than 18.
-* `build()` finally returns an object with a `validate()` method for you to use to validate your objects.
