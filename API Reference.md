@@ -14,6 +14,7 @@ examples.
 * [builder.validates](ValidatorBuilder#wiki-validates) - start validations for an attribute
 * [builder.using](ValidatorBuilder#wiki-using) - add a validation for the current attribute
 * [builder.when](ValidatorBuilder#wiki-when) - make some validations conditional
+* [builder.build](ValidatorBuilder#wiki-build) - build an [`ObjectValidator`](ObjectValidator)
 
 #### [Core Helpers](ValidatorBuilder#core)
 

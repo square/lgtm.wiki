@@ -31,6 +31,11 @@ either true or false or a promise that resolves to true or false. If the result
 of `fn()` is false (or resolves to false) then the validations chained after
 this call will not be called.
 
+<a name="build" href="#wiki-build">#</a> builder.<b>build</b>()
+
+Returns the built [`ObjectValidator`](ObjectValidator) ready to validate
+objects. *You must remember to call this function at the end of the chain!*
+
 ### Helpers
 
 Helpers provide shortcuts to commonly-used validations and conditions. All
