@@ -16,7 +16,7 @@ Sets the condition for the current attribute's subsequent validations such that 
 
 <a name="core_email" href="#wiki-core_email">#</a> core.<b>email</b>(<i>message</i>)
 
-Adds a validation for the current attribute that will fail if the value of the validated attribute is not an email address. This validation is meant to be a good default but may allow email addresses you don't want. Remember that you can always override any built-in helper (see [Custom Helpers](Helpers#wiki-custom-helpers)).
+Adds a validation for the current attribute that will fail if the value of the validated attribute is not an email address. This validation is meant to be a good default but may allow email addresses you don't want. Remember that you can always override any built-in helper (see [Custom Helpers](Helpers#custom-helpers)).
 
 <a name="core_minLength" href="#wiki-core_minLength">#</a> core.<b>minLength</b>(<i>length</i>, <i>message</i>)
 
