@@ -1,0 +1,69 @@
+> [Wiki](Home) ▸ **API Reference** ▸ **ValidatorBuilder**
+
+<a name="validator" href="#wiki-validator">#</a> LGTM.<b>validator</b>()
+
+Creates a new `ValidatorBuilder` which can be used to build an
+[ObjectValidator](ObjectValidator). This object uses the builder pattern and
+the method calls are intended to be chained. The result is intended to read
+more or less as a sentence -- a description of what the validator will do.
+
+<a name="validates" href="#wiki-validates">#</a> builder.<b>validates</b>(<i>attr</i>)
+
+This method sets the current attribute for subsequent calls to `using()` and
+`when()` and **must** be called before calls to either of those methods.
+
+<a name="using" href="#wiki-using">#</a> builder.<b>using</b>(<i>fn</i>, <i>message</i>)
+
+This method adds a validation to the underlying `ObjectValidator` for the
+current attribute wrapped by the current condition if one exists. `fn` must be
+a function that returns either true or false or a promise that resolves to true
+or false. `message` may be anything you want, but is generally an error message
+string you intend to present to the user. If the validation added by this call
+fails, `message` will be included in the validation results.
+
+<a name="when" href="#wiki-when">#</a> builder.<b>when</b>(<i>fn</i>)
+
+Use this to make subsequent calls to `using()` conditional. This method sets
+the current condition, modifying the behavior of subsequent calls to `using()`
+until either `when()` is called again to replace this condition or
+`validates()` is called to clear it. `fn` must be a function that returns
+either true or false or a promise that resolves to true or false. If the result
+of `fn()` is false (or resolves to false) then the validations chained after
+this call will not be called.
+
+### Helpers
+
+Helpers provide shortcuts to commonly-used validations and conditions. All
+registered helpers are automatically available on `ValidatorBuilder` instances.
+
+#### Core
+
+<a name="core_required" href="#wiki-core_required">#</a> core.<b>required</b>(<i>message</i>)
+
+Adds a validation for the current attribute that will fail if the value of the
+validated attribute is absent (i.e. `null`, `undefined`, or an all-whitespace
+string).
+
+<a name="core_optional" href="#wiki-core_optional">#</a> core.<b>optional</b>()
+
+Sets the condition for the current attribute's subsequent validations such that
+they will not be used unless the value to validate is present (i.e. not `null`,
+`undefined`, or an all-whitespace string).
+
+<a name="core_email" href="#wiki-core_email">#</a> core.<b>email</b>(<i>message</i>)
+
+Adds a validation for the current attribute that will fail if the value of the
+validated attribute is not an email address. This validation is meant to be a
+good default but may allow email addresses you don't want. Remember that you
+can always override any built-in helper (see [Custom
+Helpers](Custom-Helpers)).
+
+<a name="core_minLength" href="#wiki-core_minLength">#</a> core.<b>minLength</b>(<i>length</i>, <i>message</i>)
+
+Adds a validation for the current attribute that will fail if the length of the
+value is less than the given `length`. This works for anything that has a
+`.length` property, such as strings and arrays.
+
+<a name="core_maxLength" href="#wiki-core_maxLength">#</a> core.<b>maxLength</b>(<i>length</i>, <i>message</i>)
+
+See [Custom Helpers](Custom-Helpers) for information on writing your own helpers.
