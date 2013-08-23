@@ -22,3 +22,13 @@ examples.
 * [core.email](ValidatorBuilder#wiki-core_email) - validate that the value is an email
 * [core.minLength](ValidatorBuilder#wiki-core_minLength) - validate that the value has a minimum length
 * [core.maxLength](ValidatorBuilder#wiki-core_maxLength) - validate that the value has a maximum length
+
+
+### [ObjectValidator](ObjectValidator)
+
+This is the core API underlying `ValidatorBuilder`.
+
+* [validator.validate](ObjectValidator#wiki-validate) - performs validations against a given object
+* [validator.attributes](ObjectValidator#wiki-attributes) - lists all the attributes directly or indirectly used in validation
+* [validator.addValidation](ObjectValidator#wiki-addValidation) - registers a validation for a given attribute `[internal]`
+* [validator.addDependentsFor](ObjectValidator#wiki-addDependentsFor) - registers dependencies between attributes `[internal]`

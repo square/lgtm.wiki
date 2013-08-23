@@ -38,19 +38,19 @@ registered helpers are automatically available on `ValidatorBuilder` instances.
 
 #### Core
 
-<a name="core_required" href="#wiki-core_required">#</a> core.<b>required</b>(<i>message</i>)
+<a name="core_required" href="#wiki-core_required">#</a> builder.<b>required</b>(<i>message</i>)
 
 Adds a validation for the current attribute that will fail if the value of the
 validated attribute is absent (i.e. `null`, `undefined`, or an all-whitespace
 string).
 
-<a name="core_optional" href="#wiki-core_optional">#</a> core.<b>optional</b>()
+<a name="core_optional" href="#wiki-core_optional">#</a> builder.<b>optional</b>()
 
 Sets the condition for the current attribute's subsequent validations such that
 they will not be used unless the value to validate is present (i.e. not `null`,
 `undefined`, or an all-whitespace string).
 
-<a name="core_email" href="#wiki-core_email">#</a> core.<b>email</b>(<i>message</i>)
+<a name="core_email" href="#wiki-core_email">#</a> builder.<b>email</b>(<i>message</i>)
 
 Adds a validation for the current attribute that will fail if the value of the
 validated attribute is not an email address. This validation is meant to be a
@@ -58,12 +58,12 @@ good default but may allow email addresses you don't want. Remember that you
 can always override any built-in helper (see [Custom
 Helpers](Custom-Helpers)).
 
-<a name="core_minLength" href="#wiki-core_minLength">#</a> core.<b>minLength</b>(<i>length</i>, <i>message</i>)
+<a name="core_minLength" href="#wiki-core_minLength">#</a> builder.<b>minLength</b>(<i>length</i>, <i>message</i>)
 
 Adds a validation for the current attribute that will fail if the length of the
 value is less than the given `length`. This works for anything that has a
 `.length` property, such as strings and arrays.
 
-<a name="core_maxLength" href="#wiki-core_maxLength">#</a> core.<b>maxLength</b>(<i>length</i>, <i>message</i>)
+<a name="core_maxLength" href="#wiki-core_maxLength">#</a> builder.<b>maxLength</b>(<i>length</i>, <i>message</i>)
 
 See [Custom Helpers](Custom-Helpers) for information on writing your own helpers.
