@@ -28,12 +28,12 @@ Adds a validation for the current attribute that will fail if the length of the 
 
 ### Custom Helpers
 
-The list above details the ones included with LGTM, but you can also add your own. Let's say you want a validation to check that a value is between two other values. Let's call it `between`:
+The list above details the ones included with LGTM, but you can also add your own. Let's say you want a validation to check that a value is a URL:
 
 ```js
-LGTM.helpers.register('between', function(min, max, message) {
+LGTM.helpers.register('url', function(message) {
   this.using(function(value) {
-    return min <= value && value <= max;
+    return /^https?:/.test(value);
   }, message);
 });
 ```
@@ -41,6 +41,21 @@ LGTM.helpers.register('between', function(min, max, message) {
 Now you can use your custom helper as a validation when building a validator:
 
 ```js
+LGTM.validator()
+  .validates('homepage')
+    .url("Please enter a valid URL.")
+  .build();
+```
+
+Obviously this validator is a bit naïve, but you can customize it to your needs. Let's look at a configurable validation:
+
+```js
+LGTM.helpers.register('between', function(min, max, message) {
+  this.using(function(value) {
+    return min <= value && value <= max;
+  }, message);
+});
+
 LGTM.validator()
   .validates('rating')
     .between(1, 5, "Please rate between 1-5.")
