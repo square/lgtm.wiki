@@ -54,39 +54,6 @@ LGTM can be used in either a browser or Node.js environment. These examples
 will use the `LGTM` export from the main file as if it were a global in the
 browser or you had done `var LGTM = require('lgtm');` in your Node.js files.
 
-### Configuration
-
-If you already have a promise library in your application and don't want the
-bundled one that comes with LGTM
- then you can configure LGTM to
-use it by providing a `defer` function:
-
-```js
-// use LGTM with Q
-LGTM.configure('defer', Q.defer);
-
-// use LGTM with Ember's bundled RSVP
-LGTM.configure('defer', Ember.RSVP.defer);
-```
-
-### Compatibility
-
-Some JavaScript frameworks such as [Ember](http://emberjs.com/) use a method
-for property access to support [computed
-properties](http://emberjs.com/guides/object-model/computed-properties/). LGTM
-supports the Ember approach and automatically calls `object.get(attr)` instead
-of `object[attr]` to get the property value if `get()` is present on the object
-being validated.
-
-At this time LGTM does not have explicit integration with other libraries or
-frameworks, but if you make an integration layer for a framework such as Ember,
-Backbone, or Angular I'd be happy to list it here.
-
-### API Reference
-
-See the wiki for [API docs](https://github.com/square/lgtm/wiki/API-Reference).
-There you'll find a full list of available objects and methods.
-
 ### Basic Validation
 
 You need to make a validator and then tell it what attributes you want to
@@ -212,6 +179,33 @@ LGTM.validator()
 For more information on these methods, see the API reference for
 [`using()`](wiki/ValidatorBuilder#wiki-using) and
 [`when()`](wiki/ValidatorBuilder#wiki-when).
+
+### Configuration
+
+If you already have a promise library in your application and don't want the
+bundled one that comes with LGTM then you can configure LGTM to use it by
+providing a `defer` function:
+
+```js
+// use LGTM with Q
+LGTM.configure('defer', Q.defer);
+
+// use LGTM with Ember's bundled RSVP
+LGTM.configure('defer', Ember.RSVP.defer);
+```
+
+### Compatibility
+
+Some JavaScript frameworks such as [Ember](http://emberjs.com/) use a method
+for property access to support [computed
+properties](http://emberjs.com/guides/object-model/computed-properties/). LGTM
+supports the Ember approach and automatically calls `object.get(attr)` instead
+of `object[attr]` to get the property value if `get()` is present on the object
+being validated.
+
+At this time LGTM does not have explicit integration with other libraries or
+frameworks, but if you make an integration layer for a framework such as Ember,
+Backbone, or Angular I'd be happy to list it here.
 
 
 ## Contributing
