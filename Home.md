@@ -69,6 +69,19 @@ LGTM.configure('defer', Q.defer);
 LGTM.configure('defer', Ember.RSVP.defer);
 ```
 
+### Compatibility
+
+Some JavaScript frameworks such as [Ember](http://emberjs.com/) use a method
+for property access to support [computed
+properties](http://emberjs.com/guides/object-model/computed-properties/). LGTM
+supports the Ember approach and automatically calls `object.get(attr)` instead
+of `object[attr]` to get the property value if `get()` is present on the object
+being validated.
+
+At this time LGTM does not have explicit integration with other libraries or
+frameworks, but if you make an integration layer for a framework such as Ember,
+Backbone, or Angular I'd be happy to list it here.
+
 ### API Reference
 
 See the wiki for [API docs](https://github.com/square/lgtm/wiki/API-Reference).
