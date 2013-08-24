@@ -8,8 +8,6 @@ localization entirely in your hands. LGTM supports asynchronous operation with
 promises and does its best to stay out of your way, letting you work the way you
 want to.
 
-\* LGTM is an initialism meaning *"looks good to me"*.
-
 ## Resources
 
 * [API Reference](wiki/API-Reference)
@@ -255,3 +253,5 @@ bases and makes sure you're eligible to contribute.
 When you have a change you'd like to see in the master repository, [send a pull
 request](https://github.com/square/lgtm/pulls). Before we merge your request,
 we'll make sure you're in the list of people who have signed a CLA.
+
+\* LGTM is an initialism meaning *"looks good to me"*.
