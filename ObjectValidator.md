@@ -4,12 +4,12 @@
 
 Runs validations for the given `attrs` on `object` and any attributes that
 depend on them. By default all attributes are validated. When validation is
-complete `callback` will be called with a validation result that looks like
-this:
+complete `callback` will be called with a validation result object with two
+keys: "valid" and "errors":
 
-```
-{ valid: (true|false), errors: { attr1: [ "message1", … ], … } }
-```
+* `valid` - will be true if no validations failed, false otherwise
+* `errors` - is an object with keys for all validated attributes whose values are arrays of error messages, empty for all attributes that passed validation
+
 
 If an exception occurred while validating then the `err` argument to `callback`
 will contain the thrown exception. Otherwise it will be null. If no `callback`
@@ -33,6 +33,9 @@ LGTM.validator()
   .build().attributes();
 // => ["street1", "mobile"]
 ```
+
+This method is primarily provided to allow better integration with JavaScript
+frameworks supporting observers and binding.
 
 <a name="addValidation" href="#wiki-addValidation">#</a> validator.<b>addValidation</b>(<i>attr</i>, <i>fn(value, attr, object)</i>, <i>message</i>)
 

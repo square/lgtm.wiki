@@ -12,24 +12,86 @@ more or less as a sentence -- a description of what the validator will do.
 This method sets the current attribute for subsequent calls to `using()` and
 `when()` and **must** be called before calls to either of those methods.
 
-<a name="using" href="#wiki-using">#</a> builder.<b>using</b>(<i>fn</i>, <i>message</i>)
+<a name="using" href="#wiki-using">#</a> builder.<b>using</b>([<i>attr</i>, …], <i>fn(value[, value, …], attr, object)</i>, <i>message</i>)
 
 This method adds a validation to the underlying `ObjectValidator` for the
-current attribute wrapped by the current condition if one exists. `fn` must be
-a function that returns either true or false or a promise that resolves to true
-or false. `message` may be anything you want, but is generally an error message
+current attribute wrapped by the current condition if one exists. By default
+`fn` will be passed the value of the attribute to be validated, the name of the
+attribute, and the object being validated:
+
+```js
+LGTM.validator()
+  .validates('name')
+    .using(function(value, attr, object) {
+      // value  === person.name
+      // attr   === "name"
+      // object === person
+    }, "OH NO!")
+  .build()
+.validate(person);
+```
+
+If you want the value of different attributes just pass the list you want to
+`using()` one at a time:
+
+```js
+LGTM.validator()
+  .validates('name')
+    .using('name', 'age', function(name, age, attr, object) {
+      // name   === person.name
+      // age    === person.age
+      // attr   === "name"
+      // object === person
+    }, "OH NO!")
+  .build()
+.validate(person);
+```
+
+`fn` must return either true or false or a promise that resolves to true or
+false. `message` may be anything you want, but is generally an error message
 string you intend to present to the user. If the validation added by this call
 fails, `message` will be included in the validation results.
 
-<a name="when" href="#wiki-when">#</a> builder.<b>when</b>(<i>fn</i>)
+<a name="when" href="#wiki-when">#</a> builder.<b>when</b>([<i>attr</i>, …], <i>fn</i>)
 
 Use this to make subsequent calls to `using()` conditional. This method sets
 the current condition, modifying the behavior of subsequent calls to `using()`
 until either `when()` is called again to replace this condition or
-`validates()` is called to clear it. `fn` must be a function that returns
-either true or false or a promise that resolves to true or false. If the result
-of `fn()` is false (or resolves to false) then the validations chained after
-this call will not be called.
+`validates()` is called to clear it. Like with `using()`, `when()` by default
+will give you the value to validate, the name of the attribute being validated,
+and the object being validated:
+
+```js
+LGTM.validator()
+  .validates('name')
+    .when(function(value, attr, object) {
+      // value  === person.name
+      // attr   === "name"
+      // object === person
+    }).required("OH NO!")
+  .build()
+.validate(person);
+```
+
+Also like with `using()` you can ask for a specific set of attributes by naming
+them as arguments before `fn`:
+
+```js
+LGTM.validator()
+  .validates('name')
+    .when('name', 'age', function(name, age, attr, object) {
+      // name   === person.name
+      // age    === person.age
+      // attr   === "name"
+      // object === person
+    }).required("OH NO!")
+  .build()
+.validate(person);
+```
+
+`fn` must return either true or false or a promise that resolves to true or
+false. If the result of `fn()` is false (or resolves to false) then the
+validations chained after this call will not be called.
 
 <a name="build" href="#wiki-build">#</a> builder.<b>build</b>()
 
