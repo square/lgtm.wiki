@@ -130,7 +130,7 @@ register your custom validation and use it just like the built-in `register()`
 validation:
 
 ```js
-LGTM.validations.register('isEven', function(message) {
+LGTM.helpers.register('isEven', function(message) {
   this.using(function(value) { return value % 2 === 0; }, message);
 });
 ```
