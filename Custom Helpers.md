@@ -58,10 +58,10 @@ LGTM.validations.register('email', function(message) {
 
 ### How it Works
 
-The basic validation function all validation helpers use is [using()](ValidationBuilder#wiki-using). You use
+The basic validation function all validation helpers use is [using()](ValidatorBuilder#wiki-using). You use
 `using()` yourself when building your validators for anything a built-in
 validation cannot express, which is probably often. You can make validations
-conditional by preceding the call to `using()` with a call to [when()](ValidationBuilder#wiki-when). Doing
+conditional by preceding the call to `using()` with a call to [when()](ValidatorBuilder#wiki-when). Doing
 so will act as a condition for all subsequent validations for the same
 attribute. Let's break down one of the examples from the README:
 
