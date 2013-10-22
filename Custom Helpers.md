@@ -51,7 +51,7 @@ LGTM.validator()
 If one of the built-in helpers isn't to your liking you can simply override it:
 
 ```js
-LGTM.helpers.register('email', function(message) {
+LGTM.validations.register('email', function(message) {
   this.using(myAwesomeEmailChecker, message);
 });
 ```
