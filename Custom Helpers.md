@@ -7,7 +7,7 @@ Helpers are named shortcuts to common validations or conditions.
 Let's say you want a validation to check that a value is a URL:
 
 ```js
-LGTM.validations.register('url', function(message) {
+LGTM.helpers.register('url', function(message) {
   this.using(function(value) {
     return /^https?:/.test(value);
   }, message);
@@ -33,7 +33,7 @@ You can take whatever arguments you want in your helper and use them in the
 helper function. For example:
 
 ```js
-LGTM.validations.register('between', function(min, max, message) {
+LGTM.helpers.register('between', function(min, max, message) {
   this.using(function(value) {
     return min <= value && value <= max;
   }, message);
