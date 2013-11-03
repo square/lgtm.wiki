@@ -88,7 +88,7 @@ validation is done asynchronously and the results are returned via a promise:
 ```js
 // Validate all attributes and return results with a promise.
 validator.validate(person).then(function(result) {
-  console.log(result.errors); // { "valid": false, { "firstName": [ ], "lastName": ["You must enter a last name."], "age": [ ] } }
+  console.log(result); // { "valid": false, "errors": { "firstName": [ ], "lastName": ["You must enter a last name."], "age": [ ] } }
 });
 ```
 
