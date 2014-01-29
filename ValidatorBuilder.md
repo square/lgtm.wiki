@@ -57,9 +57,12 @@ fails, `message` will be included in the validation results.
 
 Use this to make subsequent calls to `using()` conditional. This method adds a
 condition to any previously added since the last call to `validates()`,
-modifying the behavior of subsequent calls to `using()`.  Like with `using()`,
-`when()` by default will give you the value to validate, the name of the
-attribute being validated, and the object being validated:
+modifying the behavior of subsequent calls to `using()`. All `when()`
+conditions are AND-ed together and must all return true to continue with
+validation. Consider using `and()`, an alias for `when()`, for subsequent
+conditions to make this clearer in your code. Like with `using()`, `when()` by
+default will give you the value to validate, the name of the attribute being
+validated, and the object being validated:
 
 ```js
 LGTM.validator()
@@ -94,6 +97,11 @@ LGTM.validator()
 `fn` must return either true or false or a promise that resolves to true or
 false. If the result of `fn()` is false (or resolves to false) then the
 validations chained after this call will not be called.
+
+<a name="build" href="#wiki-and">#</a> builder.<b>and</b>()
+
+An alias for [`when()`](#wiki-when) to improve the readability of chained
+method calls.
 
 <a name="build" href="#wiki-build">#</a> builder.<b>build</b>()
 
