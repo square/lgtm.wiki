@@ -15,9 +15,10 @@ This method sets the current attribute for subsequent calls to `using()` and
 <a name="using" href="#wiki-using">#</a> builder.<b>using</b>([<i>attr</i>, …], <i>fn(value[, value, …], attr, object)</i>, <i>message</i>)
 
 This method adds a validation to the underlying `ObjectValidator` for the
-current attribute wrapped by the current condition if one exists. By default
-`fn` will be passed the value of the attribute to be validated, the name of the
-attribute, and the object being validated:
+current attribute wrapped by the current conditions if any exist. This method
+may be called multiple times to add multiple validations for the current
+attribute. By default `fn` will be passed the value of the attribute to be
+validated, the name of the attribute, and the object being validated:
 
 ```js
 LGTM.validator()
@@ -54,12 +55,11 @@ fails, `message` will be included in the validation results.
 
 <a name="when" href="#wiki-when">#</a> builder.<b>when</b>([<i>attr</i>, …], <i>fn</i>)
 
-Use this to make subsequent calls to `using()` conditional. This method sets
-the current condition, modifying the behavior of subsequent calls to `using()`
-until either `when()` is called again to replace this condition or
-`validates()` is called to clear it. Like with `using()`, `when()` by default
-will give you the value to validate, the name of the attribute being validated,
-and the object being validated:
+Use this to make subsequent calls to `using()` conditional. This method adds a
+condition to any previously added since the last call to `validates()`,
+modifying the behavior of subsequent calls to `using()`.  Like with `using()`,
+`when()` by default will give you the value to validate, the name of the
+attribute being validated, and the object being validated:
 
 ```js
 LGTM.validator()
@@ -68,7 +68,8 @@ LGTM.validator()
       // value  === person.name
       // attr   === "name"
       // object === person
-    }).required("OH NO!")
+    })
+    .required("OH NO!")
   .build()
 .validate(person);
 ```
@@ -84,7 +85,8 @@ LGTM.validator()
       // age    === person.age
       // attr   === "name"
       // object === person
-    }).required("OH NO!")
+    })
+    .required("OH NO!")
   .build()
 .validate(person);
 ```
