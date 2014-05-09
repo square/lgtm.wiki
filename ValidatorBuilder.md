@@ -127,13 +127,15 @@ Sets the condition for the current attribute's subsequent validations such that
 they will not be used unless the value to validate is present (i.e. not `null`,
 `undefined`, or an all-whitespace string).
 
-<a name="core_email" href="#wiki-core_email">#</a> builder.<b>email</b>(<i>message</i>)
+<a name="core_email" href="#wiki-core_email">#</a> builder.<b>email</b>(<i>message</i>[, <i>options</i>])
 
 Adds a validation for the current attribute that will fail if the value of the
 validated attribute is not an email address. This validation is meant to be a
 good default but may allow email addresses you don't want. Remember that you
-can always override any built-in helper (see [Custom
-Helpers](Custom-Helpers)).
+can always override any built-in helper (see [Custom Helpers](Custom-Helpers)).
+
+If you want to disallow special characters (such as 'ñ'), pass the `options`
+argument with `strictCharacters: true`.
 
 <a name="core_minLength" href="#wiki-core_minLength">#</a> builder.<b>minLength</b>(<i>length</i>, <i>message</i>)
 
