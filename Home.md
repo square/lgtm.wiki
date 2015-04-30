@@ -83,7 +83,9 @@ var validator =
 ```
 
 Once you have the validator you can use it on any object you want. All
-validation is done asynchronously and the results are returned via a promise:
+validation is done asynchronously, which means that validation errors
+may be returned in an unexpected order. Validation results are returned
+via a promise:
 
 ```js
 // Validate all attributes and return results with a promise.
