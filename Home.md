@@ -52,7 +52,7 @@ $ node
 
 LGTM can be used in either a browser or Node.js environment. These examples
 will use the `LGTM` export from the main file as if it were a global in the
-browser or you had done `var LGTM = require('lgtm');` in your Node.js files.
+browser or you had done `const LGTM = require('lgtm');` in your Node.js files.
 
 ### Basic Validation
 
@@ -69,7 +69,7 @@ const person = {
 
 const lastNameRequired = true;
 
-var validator =
+const validator =
   LGTM.validator()
     .validates('firstName')
       .required("You must enter a first name.")
