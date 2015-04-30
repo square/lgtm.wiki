@@ -125,6 +125,36 @@ var validator =
     .build();
 ```
 
+### Multiple Validations Per Attribute
+
+Each attribute may have multiple validations run by chaining them together:
+
+```js
+let validator =
+  LGTM.validator()
+    .validates('username')
+      .required('Please enter a username')
+      .using(username => !username || username[0] !== '$', 'Usernames may not start with "$")
+    .build();
+```
+
+If you prefer, you can repeat the `validates` call to keep one validation
+each:
+
+```js
+let validator =
+  LGTM.validator()
+    .validates('username')
+      .required('Please enter a username')
+    .validates('username')
+      .using(username => !username || username[0] !== '$', 'Usernames may not start with "$")
+    .build();
+```
+
+Note that in both cases both validations will run, even if the first one
+fails. This may require that you guard against `null` or `undefined` values
+as in the examples above.
+
 ### Custom Validations
 
 If you find yourself using the same validations in several places you can
