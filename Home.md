@@ -44,7 +44,7 @@ latest versions of Chrome, Safari, and Firefox.
 ```
 $ npm install lgtm
 $ node
-> var LGTM = require('lgtm');
+> const LGTM = require('lgtm');
 ```
 
 
@@ -61,24 +61,24 @@ validate. You can use the `LGTM.validator()` function which returns a builder
 to help you build a validator:
 
 ```js
-var person = {
+const person = {
   firstName : 'Brian',
   lastName  : null,
   age       : 30
 };
 
-var lastNameRequired = true;
+const lastNameRequired = true;
 
 var validator =
   LGTM.validator()
     .validates('firstName')
       .required("You must enter a first name.")
     .validates('lastName')
-      .when(function(){ return lastNameRequired; })
+      .when(() => lastNameRequired)
         .required("You must enter a last name.")
     .validates('age')
       .optional()
-        .using(function(age){ return age > 18; }, "You must be over 18.")
+        .using(age => age > 18, "You must be over 18.")
     .build();
 ```
 
@@ -89,7 +89,7 @@ via a promise:
 
 ```js
 // Validate all attributes and return results with a promise.
-validator.validate(person).then(function(result) {
+validator.validate(person).then(result => {
   console.log(result); // { "valid": false, "errors": { "firstName": [ ], "lastName": ["You must enter a last name."], "age": [ ] } }
 });
 ```
@@ -97,7 +97,7 @@ validator.validate(person).then(function(result) {
 If you prefer the callback style, you can use that instead:
 
 ```js
-validator.validate(person, function(err, result) {
+validator.validate(person, (err, result) => {
   // ...
 });
 ```
@@ -115,12 +115,12 @@ result of that validation will be whatever the promise resolves to. This could
 allow you to check with your server for usernames being taken, for example:
 
 ```js
-var validator =
+const validator =
   LGTM.validator()
     .validates('username')
-      .using(function(username) {
-        return $.getJSON('/check-username', { username: username })
-                .then(function(response){ return !response.taken; });
+      .using(username =>
+        $.getJSON('/check-username', { username })
+          .then(({taken}) => !taken);
       })
     .build();
 ```
@@ -130,11 +130,11 @@ var validator =
 Each attribute may have multiple validations run by chaining them together:
 
 ```js
-let validator =
+const validator =
   LGTM.validator()
     .validates('username')
-      .required('Please enter a username')
-      .using(username => !username || username[0] !== '$', 'Usernames may not start with "$")
+      .required("Please enter a username")
+      .using(username => !username || username[0] !== '$', "Usernames may not start with '$'")
     .build();
 ```
 
@@ -145,9 +145,9 @@ each:
 let validator =
   LGTM.validator()
     .validates('username')
-      .required('Please enter a username')
+      .required("Please enter a username")
     .validates('username')
-      .using(username => !username || username[0] !== '$', 'Usernames may not start with "$")
+      .using(username => !username || username[0] !== '$', "Usernames may not start with '$'")
     .build();
 ```
 
@@ -163,7 +163,7 @@ validation:
 
 ```js
 LGTM.helpers.register('isEven', function(message) {
-  this.using(function(value) { return value % 2 === 0; }, message);
+  this.using(value => value % 2 === 0, message);
 });
 ```
 
@@ -191,7 +191,7 @@ being validated:
 // businesses only need street addresses if they're not mobile
 LGTM.validator()
   .validates('street1')
-    .using('street1', 'mobile', function(street1, mobile){ return street1 || mobile; }, "Please enter a street address.")
+    .using('street1', 'mobile', (street1, mobile) => street1 || mobile, "Please enter a street address.")
   .build();
 ```
 
@@ -203,7 +203,7 @@ still use `required()` with a little bit of help from `when()`:
 // businesses only need street addresses if they're not mobile
 LGTM.validator()
   .validates('street1')
-    .when('mobile', function(mobile){ return !mobile; })
+    .when('mobile', mobile => !mobile)
       .required("Please enter a street address.")
   .build();
 ```
