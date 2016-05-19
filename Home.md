@@ -214,17 +214,24 @@ For more information on these methods, see the API reference for
 
 ### Configuration
 
-If you already have a promise library in your application and don't want the
-bundled one that comes with LGTM then you can configure LGTM to use it by
-providing a `defer` function:
+If you have a specific promise library in your application and don't want LGTM
+to use the `Promise` implementation built into your JavaScript environment,
+then you can configure LGTM to use it by providing a `Promise` constructor:
 
 ```js
 // use LGTM with Q
-LGTM.configure('defer', Q.defer);
+LGTM.configure('Promise', Q.Promise);
 
 // use LGTM with Ember's bundled RSVP
-LGTM.configure('defer', Ember.RSVP.defer);
+LGTM.configure('Promise', Ember.RSVP.Promise);
 ```
+
+LGTM also needs to access properties on the object being validated. Currently,
+it will use a `get` method on the object if present to access properties.
+That is, instead of `object[property]` it will use `object.get(property)`. This
+behavior is deprecated and will be removed in LGTM 2.0. To configure the `get`
+function for an Ember application, for example, do this:
+`LGTM.configure('get', Ember.get);`.
 
 ### Compatibility
 
