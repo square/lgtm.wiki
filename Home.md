@@ -32,19 +32,13 @@ LGTM uses [browserify](http://browserify.org/), so LGTM will
 register itself with any CommonJS or AMD setup you have. If it doesn't find
 either of those it will export `LGTM` as a global with the module object.
 
-You can also install it with bower:
-
-```
-$ bower install lgtm
-```
-
 LGTM should work in any modern browser, though it's been tested mostly in the
 latest versions of Chrome, Safari, and Firefox.
 
 ### Node.js
 
 ```
-$ npm install lgtm
+$ npm install --save lgtm
 $ node
 > const LGTM = require('lgtm');
 ```
