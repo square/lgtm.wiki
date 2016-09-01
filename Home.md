@@ -19,12 +19,14 @@ want to.
 
 ### Browser
 
-Just copy the
-[dist/lgtm-standalone.js](/square/lgtm/blob/master/dist/lgtm-standalone.js)
-file into your project and load it as normal. The standalone version includes a
-promise library ([RSVP.js](https://github.com/tildeio/rsvp.js)). If you want to
-provide your own promise library, see the
-[Configuration](wiki/Home#configuration) section below.
+Use npm to install LGTM and include it in your build:
+
+```
+$ npm install --save lgtm
+```
+
+Or, copy [dist/lgtm.js](https://npmcdn.com/lgtm@latest/dist/lgtm.js) file into your project and load it as normal. LGTM assumes `Promise` is available, but you can provide your own promise library if you want. See the
+[Configuration](wiki/Home#configuration) section below for details.
 
 LGTM uses [browserify](http://browserify.org/), so LGTM will
 register itself with any CommonJS or AMD setup you have. If it doesn't find
