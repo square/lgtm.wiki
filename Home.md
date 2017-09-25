@@ -19,36 +19,35 @@ want to.
 
 ### Browser
 
-Use npm to install LGTM and include it in your build:
+Use yarn (or npm) to install LGTM and include it in your build:
 
 ```
-$ npm install --save lgtm
+$ yarn add lgtm  # or `npm install --save lgtm`
 ```
 
 Or, copy [dist/lgtm.js](https://npmcdn.com/lgtm@latest/dist/lgtm.js) file into your project and load it as normal. LGTM assumes `Promise` is available, but you can provide your own promise library if you want. See the
 [Configuration](wiki/Home#configuration) section below for details.
 
-LGTM uses [browserify](http://browserify.org/), so LGTM will
-register itself with any CommonJS or AMD setup you have. If it doesn't find
-either of those it will export `LGTM` as a global with the module object.
+LGTM is a UMD module, so LGTM will register itself with any CommonJS or AMD setup you have. If it doesn't find either of those it will export `LGTM` as a global with the module object.
 
-LGTM should work in any modern browser, though it's been tested mostly in the
-latest versions of Chrome, Safari, and Firefox.
+LGTM should work in any modern browser, though it's been tested mostly in the latest versions of Chrome, Safari, and Firefox.
 
 ### Node.js
 
 ```
-$ npm install --save lgtm
-$ node
-> const LGTM = require('lgtm');
+$ yarn add lgtm
 ```
 
+```js
+// using ES modules
+import * as LGTM from 'lgtm';
+// using CommonJS
+const LGTM = require('lgtm');
+```
 
 ## Usage
 
-LGTM can be used in either a browser or Node.js environment. These examples
-will use the `LGTM` export from the main file as if it were a global in the
-browser or you had done `const LGTM = require('lgtm');` in your Node.js files.
+LGTM can be used in either a browser or Node.js environment. These examples will use the `LGTM` export from the main file as if it were a global in the browser or you had done `import * as LGTM from 'lgtm';` in your Node.js files.
 
 ### Basic Validation
 
@@ -58,24 +57,22 @@ to help you build a validator:
 
 ```js
 const person = {
-  firstName : 'Brian',
-  lastName  : null,
-  age       : 30
+  firstName: 'Brian',
+  lastName: null,
+  age: 30
 };
 
 const lastNameRequired = true;
 
-const validator =
-  LGTM.validator()
-    .validates('firstName')
-      .required("You must enter a first name.")
-    .validates('lastName')
-      .when(() => lastNameRequired)
-        .required("You must enter a last name.")
-    .validates('age')
-      .optional()
-        .using(age => age > 18, "You must be over 18.")
-    .build();
+const validator = LGTM.validator(
+  LGTM.validates('firstName').required('You must enter a first name.'),
+  LGTM.validates('lastName')
+    .when(() => lastNameRequired)
+    .required('You must enter a last name.'),
+  LGTM.validates('age')
+    .optional()
+    .using(age => age > 18, 'You must be over 18.')
+).build();
 ```
 
 Once you have the validator you can use it on any object you want. All
@@ -85,9 +82,8 @@ via a promise:
 
 ```js
 // Validate all attributes and return results with a promise.
-validator.validate(person).then(result => {
-  console.log(result); // { "valid": false, "errors": { "firstName": [ ], "lastName": ["You must enter a last name."], "age": [ ] } }
-});
+const result = await validator.validate(person)
+console.log(result); // { "valid": false, "errors": { "firstName": [ ], "lastName": ["You must enter a last name."], "age": [ ] } }
 ```
 
 If you prefer the callback style, you can use that instead:
@@ -111,14 +107,11 @@ result of that validation will be whatever the promise resolves to. This could
 allow you to check with your server for usernames being taken, for example:
 
 ```js
-const validator =
-  LGTM.validator()
-    .validates('username')
-      .using(username =>
-        $.getJSON('/check-username', { username })
-          .then(({taken}) => !taken);
-      })
-    .build();
+const validator = LGTM.validator(
+  LGTM.validates('username').using(username =>
+    $.getJSON('/check-username', { username }).then(({ taken }) => !taken)
+  )
+).build();
 ```
 
 ### Multiple Validations Per Attribute
@@ -126,25 +119,27 @@ const validator =
 Each attribute may have multiple validations run by chaining them together:
 
 ```js
-const validator =
-  LGTM.validator()
-    .validates('username')
-      .required("Please enter a username")
-      .using(username => !username || username[0] !== '$', "Usernames may not start with '$'")
-    .build();
+const validator = LGTM.validator(
+  LGTM.validates('username')
+    .required('Please enter a username')
+    .using(
+      username => !username || username[0] !== '$',
+      "Usernames may not start with '$'"
+    )
+).build();
 ```
 
 If you prefer, you can repeat the `validates` call to keep one validation
 each:
 
 ```js
-let validator =
-  LGTM.validator()
-    .validates('username')
-      .required("Please enter a username")
-    .validates('username')
-      .using(username => !username || username[0] !== '$', "Usernames may not start with '$'")
-    .build();
+const validator = LGTM.validator(
+  LGTM.validates('username').required('Please enter a username'),
+  LGTM.validates('username').using(
+    username => !username || username[0] !== '$',
+    "Usernames may not start with '$'"
+  )
+).build();
 ```
 
 Note that in both cases both validations will run, even if the first one
@@ -166,10 +161,9 @@ LGTM.helpers.register('isEven', function(message) {
 Then just go ahead and use it just like any other validation helper:
 
 ```js
-LGTM.validator()
-  .validates('age')
-    .isEven("You must have an even age!")
-  .build();
+LGTM.validator(
+  LGTM.validates('age').isEven('You must have an even age!')
+).build();
 ```
 
 To see more information about writing custom helpers see the [Custom
@@ -185,10 +179,14 @@ being validated:
 
 ```js
 // businesses only need street addresses if they're not mobile
-LGTM.validator()
-  .validates('street1')
-    .using('street1', 'mobile', (street1, mobile) => street1 || mobile, "Please enter a street address.")
-  .build();
+LGTM.validator(
+  LGTM.validates('street1').using(
+    'street1',
+    'mobile',
+    (street1, mobile) => street1 || mobile,
+    'Please enter a street address.'
+  )
+).build();
 ```
 
 The downside of this approach is that we're using `street1` as a substitute
@@ -197,11 +195,11 @@ still use `required()` with a little bit of help from `when()`:
 
 ```js
 // businesses only need street addresses if they're not mobile
-LGTM.validator()
-  .validates('street1')
+LGTM.validator(
+  LGTM.validates('street1')
     .when('mobile', mobile => !mobile)
-      .required("Please enter a street address.")
-  .build();
+    .required('Please enter a street address.')
+).build();
 ```
 
 For more information on these methods, see the API reference for
@@ -250,33 +248,14 @@ Backbone, or Angular I'd be happy to list it here.
 First, install the development dependencies:
 
 ```
-$ npm install
-```
-
-You may need to install the `grunt` command-line utility:
-
-```
-$ [sudo] npm install -g grunt-cli
+$ yarn
 ```
 
 Then, try running the tests:
 
 ```
-$ grunt test
+$ yarn test
 ```
-
-### Development
-
-As you make changes you may find it useful to have everything automatically
-compiled and ready to test interactively in the browser. You can do that using
-the `develop` grunt task:
-
-```
-$ grunt develop
-```
-
-Then go to http://localhost:8000/ in your browser (run with `PORT={port}` to
-override the default port).
 
 ### Pull Requests
 
