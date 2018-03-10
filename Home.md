@@ -11,7 +11,7 @@ want to.
 ## Resources
 
 * [API Reference](wiki/API-Reference)
-* [Interactive Demo](http://jsbin.com/edawidev/1/edit?js,output)
+* [Interactive Demo](http://jsbin.com/vuvakoqipi/edit?js,output)
 * [lgtm-js Google Group](https://groups.google.com/forum/#!forum/lgtm-js)
 * [lgtm.js on Stack Overflow](http://stackoverflow.com/questions/tagged/lgtm.js)
 
